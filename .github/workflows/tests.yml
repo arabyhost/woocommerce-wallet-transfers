@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '${{ matrix.php }}', extensions: 'mysqli, gd, intl', tools: wp-cli, ini-values: 'memory_limit=512M, display_errors=stderr, error_reporting=E_ALL' }
+        with: { php-version: '${{ matrix.php }}', extensions: 'mysqli, gd, intl', tools: wp-cli, ini-values: 'sendmail_path=/bin/true, memory_limit=512M, display_errors=stderr, error_reporting=E_ALL' }
       - name: Syntax
         run: find arabyhost-wallet-transfers tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: WordPress with WooCommerce
@@ -72,3 +72,55 @@ jobs:
         with:
           build-dir: ./arabyhost-wallet-transfers
           slug: arabyhost-wallet-transfers
+  browser:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    services:
+      mysql:
+        image: mysql:8.0
+        env: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: wp }
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      SITE: /tmp/site
+      URL: http://127.0.0.1:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'mysqli, gd, intl', tools: wp-cli, ini-values: 'sendmail_path=/bin/true, memory_limit=512M' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: A store in Egyptian pounds
+        run: |
+          mkdir -p "$SITE" && cd "$SITE"
+          wp core download --quiet
+          wp config create --dbhost=127.0.0.1 --dbname=wp --dbuser=root --dbpass=root --skip-check
+          pass=$(openssl rand -hex 12); echo "::add-mask::$pass"; echo "SHOP_PASS=$pass" >> "$GITHUB_ENV"
+          wp core install --url="$URL" --title="My shop" --admin_user=shop --admin_password="$pass" --admin_email=shop@example.com --skip-email
+          wp plugin install woocommerce --activate
+          wp transient delete _wc_activation_redirect || true
+          wp option update woocommerce_coming_soon no
+          wp option update woocommerce_onboarding_profile '{"skipped":true}' --format=json
+          wp option update woocommerce_currency EGP
+          wp option update woocommerce_default_country EG:EGC
+          cp -r "$GITHUB_WORKSPACE/arabyhost-wallet-transfers" wp-content/plugins/
+          wp plugin activate arabyhost-wallet-transfers --context=cli
+          wp eval 'update_option("woocommerce_ahwt_wallet_settings",["enabled"=>"yes","title"=>"Vodafone Cash, InstaPay or another wallet","description"=>"Place the order, transfer the total from your phone, then upload a picture of the transfer.","vodafone"=>"01012345678","instapay"=>"myshop@instapay","instapay_link"=>"https://ipn.eg/S/myshop/instapay/example","holder"=>"Mona Ahmed"]); $p=new WC_Product_Simple(); $p->set_name("Cotton shirt"); $p->set_regular_price("1250"); $p->set_virtual(true); $p->save(); echo $p->get_id();' > /tmp/product
+          (PHP_CLI_SERVER_WORKERS=6 php -S 127.0.0.1:8080 -t "$SITE" "$GITHUB_WORKSPACE/tests/router.php" > /tmp/server.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s -o /dev/null "$URL" && break; sleep 1; done
+      - name: A buyer orders, uploads and the shop approves
+        run: |
+          mkdir -p /tmp/pw /tmp/pictures && cd /tmp/pw && npm init -y > /dev/null && npm i --silent playwright && npx playwright install --with-deps chromium > /dev/null
+          php "$GITHUB_WORKSPACE/tests/receipt.php" /tmp/receipt.png
+          cp "$GITHUB_WORKSPACE/tests/browser.mjs" . && node browser.mjs "$(cat /tmp/product)"
+      - name: The same order page in Arabic
+        run: |
+          cd "$SITE" && wp language core install ar --activate && wp language plugin install woocommerce ar || true
+          cd /tmp/pw && node browser.mjs "$(cat /tmp/product)" ar
+      - name: Keep the pictures on their own branch
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          cd /tmp/pictures && ls -la && git init -q -b pictures && git add -A
+          git -c user.name=ArabyHost -c user.email=support@arabyhost.com commit -qm "Pictures from the last run"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pictures

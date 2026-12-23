@@ -87,6 +87,10 @@ $gateway->in_email( $order, true, true );
 $check( 'the shop\'s own e-mail does not', '' === ob_get_clean() );
 
 // Receipts.
+$media  = function () {
+	return count( get_posts( array( 'post_type' => 'attachment', 'post_status' => 'any', 'numberposts' => -1 ) ) );
+};
+$before = $media(); // WooCommerce puts a placeholder picture there itself.
 $check( 'a script named like a picture is refused', 'type' === AHWT_Receipts::store( $order, $raw( '<?php echo 1;', 'receipt.jpg' ) ) );
 $check( 'an SVG is refused', 'type' === AHWT_Receipts::store( $order, $raw( '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>', 'receipt.png' ) ) );
 $check( 'an empty choice is told', 'none' === AHWT_Receipts::store( $order, array( 'error' => UPLOAD_ERR_NO_FILE, 'tmp_name' => '' ) ) );
@@ -99,7 +103,7 @@ $list  = AHWT_Receipts::of( $order );
 $check( 'its name is ours, not the buyer\'s', 1 === count( $list ) && preg_match( '/^' . $order->get_id() . '-[a-z0-9]{32}\.png$/', $list[0]['file'] ) );
 $path = AHWT_Receipts::path( $order, $list[0]['file'] );
 $check( 'it is on disk, in a closed folder', is_file( $path ) && is_file( dirname( $path ) . '/.htaccess' ) && is_file( dirname( $path ) . '/index.php' ) );
-$check( 'it is not in the media library', ! get_posts( array( 'post_type' => 'attachment', 'post_status' => 'any' ) ) );
+$check( 'it is not in the media library', $media() === $before );
 $check( 'another file name gives nothing', '' === AHWT_Receipts::path( $order, '../../../wp-config.php' ) );
 $other = $order_with();
 $gateway->process_payment( $other->get_id() );
