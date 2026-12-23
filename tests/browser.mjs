@@ -25,6 +25,7 @@ try {
 		if ( await box.count() ) await box.fill( value );
 	}
 	const method = buyer.locator( 'input[name="radio-control-wc-payment-method-options"][value="ahwt_wallet"]' );
+	await method.waitFor( { state: 'attached', timeout: 30000 } ).catch( () => {} ); // the block draws the ways to pay after the page
 	say( await method.count() === 1, 'the block checkout offers the method' );
 	await method.check( { force: true } );
 	await buyer.waitForTimeout( 1500 );
