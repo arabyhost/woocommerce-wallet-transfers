@@ -106,7 +106,7 @@ jobs:
           wp option update woocommerce_default_country EG:EGC
           cp -r "$GITHUB_WORKSPACE/arabyhost-wallet-transfers" wp-content/plugins/
           wp plugin activate arabyhost-wallet-transfers --context=cli
-          wp eval 'update_option("woocommerce_ahwt_wallet_settings",["enabled"=>"yes","title"=>"Vodafone Cash, InstaPay or another wallet","description"=>"Place the order, transfer the total from your phone, then upload a picture of the transfer.","vodafone"=>"01012345678","instapay"=>"myshop@instapay","instapay_link"=>"https://ipn.eg/S/myshop/instapay/example","holder"=>"Mona Ahmed"]); update_option("woocommerce_cod_settings",["enabled"=>"yes","title"=>"Cash on delivery","enable_for_virtual"=>"yes"]); $p=new WC_Product_Simple(); $p->set_name("Cotton shirt"); $p->set_regular_price("1250"); $p->set_virtual(true); $p->save(); echo $p->get_id();' > /tmp/product
+          wp eval 'update_option("woocommerce_ahwt_wallet_settings",["enabled"=>"yes","vodafone"=>"01012345678","instapay"=>"myshop@instapay","instapay_link"=>"https://ipn.eg/S/myshop/instapay/example","holder"=>"Mona Ahmed"]); update_option("woocommerce_cod_settings",["enabled"=>"yes","title"=>"Cash on delivery","enable_for_virtual"=>"yes"]); $p=new WC_Product_Simple(); $p->set_name("Cotton shirt"); $p->set_regular_price("1250"); $p->set_virtual(true); $p->save(); echo $p->get_id();' > /tmp/product
           (PHP_CLI_SERVER_WORKERS=6 php -S 127.0.0.1:8080 -t "$SITE" "$GITHUB_WORKSPACE/tests/router.php" > /tmp/server.log 2>&1 &)
           for i in $(seq 1 30); do curl -s -o /dev/null "$URL" && break; sleep 1; done
       - name: A buyer orders, uploads and the shop approves

@@ -15,6 +15,12 @@ msgstr "تحويلات المحافظ وإنستاباي"
 msgid "The buyer transfers the total to your wallet or InstaPay address and uploads a picture of the transfer. You approve it from the order. No fee and no other company in between."
 msgstr "يحوّل المشتري إجمالي الطلب إلى محفظتك أو عنوانك على إنستاباي ويرفع صورة التحويل، وأنت توافق عليه من صفحة الطلب. دون عمولة ودون شركة وسيطة."
 
+msgid "Vodafone Cash, InstaPay or another wallet"
+msgstr "فودافون كاش أو إنستاباي أو محفظة أخرى"
+
+msgid "Place the order, transfer the total from your phone, then upload a picture of the transfer. We start on your order once we see it."
+msgstr "أكّد الطلب، ثم حوّل الإجمالي من هاتفك، ثم ارفع صورة التحويل. نبدأ في تجهيز طلبك بعد مراجعتها."
+
 msgid "Enable"
 msgstr "تفعيل"
 
@@ -24,20 +30,14 @@ msgstr "استقبال تحويلات المحافظ وإنستاباي في ص�
 msgid "Title"
 msgstr "العنوان"
 
-msgid "What the buyer reads at checkout."
-msgstr "ما يقرؤه المشتري في صفحة الدفع."
-
-msgid "Vodafone Cash, InstaPay or another wallet"
-msgstr "فودافون كاش أو إنستاباي أو محفظة أخرى"
+msgid "What the buyer reads at checkout. Leave it empty to show our text in the language of the store."
+msgstr "ما يقرؤه المشتري في صفحة الدفع. اتركه فارغًا ليظهر نصنا بلغة المتجر."
 
 msgid "Description"
 msgstr "الوصف"
 
-msgid "One or two sentences under the title."
-msgstr "جملة أو جملتان تحت العنوان."
-
-msgid "Place the order, transfer the total from your phone, then upload a picture of the transfer. We start on your order once we see it."
-msgstr "أكّد الطلب، ثم حوّل الإجمالي من هاتفك، ثم ارفع صورة التحويل. نبدأ في تجهيز طلبك بعد مراجعتها."
+msgid "One or two sentences under the title. Leave it empty to show our text in the language of the store."
+msgstr "جملة أو جملتان تحت العنوان. اتركه فارغًا ليظهر نصنا بلغة المتجر."
 
 msgid "Where buyers transfer to"
 msgstr "إلى أين يحوّل المشترون"

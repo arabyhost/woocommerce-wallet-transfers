@@ -31,8 +31,8 @@ class AHWT_Gateway extends WC_Payment_Gateway {
 
 		$this->init_form_fields();
 		$this->init_settings();
-		$this->title       = $this->get_option( 'title' );
-		$this->description = $this->get_option( 'description' );
+		$this->title       = $this->own_text( 'title' );
+		$this->description = $this->own_text( 'description' );
 
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
 
@@ -42,6 +42,31 @@ class AHWT_Gateway extends WC_Payment_Gateway {
 			add_action( 'woocommerce_view_order', array( $this, 'after_order' ), 5 );
 			add_action( 'woocommerce_email_before_order_table', array( $this, 'in_email' ), 10, 3 );
 		}
+	}
+
+	/**
+	 * What the shop wrote for the buyer, or our text when it wrote nothing. Ours is translated when it is shown, so a store
+	 * that changes its language, or sells in two, never keeps the old one.
+	 *
+	 * @param string $key 'title' or 'description'.
+	 * @return string
+	 */
+	private function own_text( $key ) {
+		$written = trim( (string) $this->get_option( $key ) );
+
+		return '' === $written ? $this->our_text( $key ) : $written;
+	}
+
+	/**
+	 * Our text for the buyer.
+	 *
+	 * @param string $key 'title' or 'description'.
+	 * @return string
+	 */
+	private function our_text( $key ) {
+		return 'title' === $key
+			? __( 'Vodafone Cash, InstaPay or another wallet', 'arabyhost-wallet-transfers' )
+			: __( 'Place the order, transfer the total from your phone, then upload a picture of the transfer. We start on your order once we see it.', 'arabyhost-wallet-transfers' );
 	}
 
 	/**
@@ -58,15 +83,17 @@ class AHWT_Gateway extends WC_Payment_Gateway {
 			'title'       => array(
 				'title'       => __( 'Title', 'arabyhost-wallet-transfers' ),
 				'type'        => 'text',
-				'description' => __( 'What the buyer reads at checkout.', 'arabyhost-wallet-transfers' ),
-				'default'     => __( 'Vodafone Cash, InstaPay or another wallet', 'arabyhost-wallet-transfers' ),
+				'description' => __( 'What the buyer reads at checkout. Leave it empty to show our text in the language of the store.', 'arabyhost-wallet-transfers' ),
+				'default'     => '',
+				'placeholder' => $this->our_text( 'title' ),
 				'desc_tip'    => true,
 			),
 			'description' => array(
 				'title'       => __( 'Description', 'arabyhost-wallet-transfers' ),
 				'type'        => 'textarea',
-				'description' => __( 'One or two sentences under the title.', 'arabyhost-wallet-transfers' ),
-				'default'     => __( 'Place the order, transfer the total from your phone, then upload a picture of the transfer. We start on your order once we see it.', 'arabyhost-wallet-transfers' ),
+				'description' => __( 'One or two sentences under the title. Leave it empty to show our text in the language of the store.', 'arabyhost-wallet-transfers' ),
+				'default'     => '',
+				'placeholder' => $this->our_text( 'description' ),
 				'desc_tip'    => true,
 			),
 			'numbers'     => array(

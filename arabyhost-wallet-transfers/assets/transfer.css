@@ -84,7 +84,7 @@
 	.ahwt-way {
 		flex-basis: 100%;
 	}
-	.ahwt-value {
-		flex: 1 1 auto;
+	.ahwt-ways li {
+		justify-content: space-between;
 	}
 }

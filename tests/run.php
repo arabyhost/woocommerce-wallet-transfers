@@ -60,6 +60,12 @@ $check( 'hidden when the store sells in dollars', ! $settings( array( 'vodafone'
 update_option( 'woocommerce_currency', 'EGP' );
 $gateway = $settings( array( 'vodafone' => '01012345678', 'instapay' => 'shop@instapay', 'instapay_link' => 'https://ipn.eg/S/shop/instapay/abc', 'holder' => 'Mona <b>A</b>' ) );
 
+// What the buyer reads: the shop's words, or ours in the language of the store.
+$check( 'the shop writes its own title', 'Wallet' === $gateway->title );
+$ours = $settings( array( 'title' => '', 'description' => '', 'vodafone' => '01012345678' ) );
+$check( 'an empty title shows ours', 'Vodafone Cash, InstaPay or another wallet' === $ours->title && '' !== $ours->description );
+$gateway = $settings( $gateway->settings );
+
 // Settings refuse a wrong number and keep the old one.
 require_once WC_ABSPATH . 'includes/admin/class-wc-admin-settings.php';
 $check( 'a wrong number is not saved', '01012345678' === $gateway->validate_vodafone_field( 'vodafone', '0101234' ) );

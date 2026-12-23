@@ -14,6 +14,12 @@ msgstr ""
 msgid "The buyer transfers the total to your wallet or InstaPay address and uploads a picture of the transfer. You approve it from the order. No fee and no other company in between."
 msgstr ""
 
+msgid "Vodafone Cash, InstaPay or another wallet"
+msgstr ""
+
+msgid "Place the order, transfer the total from your phone, then upload a picture of the transfer. We start on your order once we see it."
+msgstr ""
+
 msgid "Enable"
 msgstr ""
 
@@ -23,19 +29,13 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-msgid "What the buyer reads at checkout."
-msgstr ""
-
-msgid "Vodafone Cash, InstaPay or another wallet"
+msgid "What the buyer reads at checkout. Leave it empty to show our text in the language of the store."
 msgstr ""
 
 msgid "Description"
 msgstr ""
 
-msgid "One or two sentences under the title."
-msgstr ""
-
-msgid "Place the order, transfer the total from your phone, then upload a picture of the transfer. We start on your order once we see it."
+msgid "One or two sentences under the title. Leave it empty to show our text in the language of the store."
 msgstr ""
 
 msgid "Where buyers transfer to"
