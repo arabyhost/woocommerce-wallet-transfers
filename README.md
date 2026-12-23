@@ -4,6 +4,12 @@ Take **Vodafone Cash**, **InstaPay**, **Orange Cash**, **e& money** and **WE Pay
 
 [![Tests](https://github.com/arabyhost/woocommerce-wallet-transfers/actions/workflows/tests.yml/badge.svg)](https://github.com/arabyhost/woocommerce-wallet-transfers/actions/workflows/tests.yml)
 
+<p>
+  <img src="docs/order-page.png" width="230" alt="The order page on a phone: the amount, a Vodafone Cash number and an InstaPay address with copy buttons, and the upload form">
+  <img src="docs/order-page-arabic.png" width="230" alt="The same order page in Arabic">
+  <img src="docs/receipt-on-the-order.png" width="230" alt="The receipt on the order in the store's dashboard, with the buttons The money arrived and Ask for another picture">
+</p>
+
 ## How an order goes
 
 1. The buyer picks the wallet method at checkout. The order waits **on hold**.
@@ -36,7 +42,7 @@ It does **not** confirm transfers by itself: a picture can be edited, so look fo
 
 ## Tests
 
-Every change runs on WordPress 6.4, 6.8 and the latest version, with WooCommerce 8.2, 10.0 and the latest version, on PHP 7.4, 8.2 and 8.4, including a real upload over HTTP: see [`tests/`](tests).
+Every change runs on WordPress 6.4, 6.8 and the latest version, with WooCommerce 8.2, 10.0 and the latest version, on PHP 7.4, 8.2 and 8.4, including a real upload over HTTP. A real browser then buys, uploads and approves in English and in Arabic: see [`tests/`](tests).
 
 ## Who makes it
 

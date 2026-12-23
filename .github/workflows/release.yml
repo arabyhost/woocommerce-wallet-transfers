@@ -1,0 +1,36 @@
+name: Release
+
+# A tag such as v1.0.0 becomes a release with the plugin as a zip that WordPress can install.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag and the plugin name the same version
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "Version: *$v$" arabyhost-wallet-transfers/arabyhost-wallet-transfers.php
+          grep -q "^Stable tag: $v$" arabyhost-wallet-transfers/readme.txt
+          grep -q "^= $v =$" arabyhost-wallet-transfers/readme.txt
+      - name: Zip and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -qr arabyhost-wallet-transfers.zip arabyhost-wallet-transfers
+          sha256sum arabyhost-wallet-transfers.zip > arabyhost-wallet-transfers.zip.sha256
+          cat > notes.md <<'N'
+          Take Vodafone Cash, InstaPay, Orange Cash, e& money and WE Pay transfers in a WooCommerce store: the buyer sees your number and the exact amount, uploads a picture of the transfer, and you approve it from the order.
+
+          **Install:** download `arabyhost-wallet-transfers.zip`, then in WordPress open Plugins > Add New Plugin > Upload Plugin.
+
+          Needs WordPress 6.4, WooCommerce 8.2 and PHP 7.4 or newer, and a store that sells in Egyptian pounds. Arabic is included.
+          N
+          sed -i 's/^          //' notes.md
+          gh release create "$GITHUB_REF_NAME" arabyhost-wallet-transfers.zip arabyhost-wallet-transfers.zip.sha256 --title "Version ${GITHUB_REF_NAME#v}" --notes-file notes.md
