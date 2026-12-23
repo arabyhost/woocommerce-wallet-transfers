@@ -47,7 +47,10 @@ jobs:
           wp option update woocommerce_custom_orders_table_enabled ${{ matrix.tables }}
           wp option update woocommerce_coming_soon no
           cp -r "$GITHUB_WORKSPACE/arabyhost-wallet-transfers" wp-content/plugins/
-          wp plugin activate arabyhost-wallet-transfers
+          # WooCommerce redirects its first admin request to a welcome page, which would end the next command silently.
+          wp transient delete _wc_activation_redirect || true
+          wp plugin activate arabyhost-wallet-transfers --context=cli
+          wp plugin is-active arabyhost-wallet-transfers
       - name: Checks inside WordPress
         run: cd "$SITE" && wp eval-file "$GITHUB_WORKSPACE/tests/run.php"
       - name: Checks over HTTP
