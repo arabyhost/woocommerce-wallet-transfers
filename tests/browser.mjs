@@ -16,6 +16,7 @@ const errors = [];
 buyer.on( 'pageerror', ( e ) => errors.push( e.message ) );
 try {
 	await buyer.goto( `${ url }/?add-to-cart=${ product }` );
+	await buyer.goto( url ); // shows the "added to your cart" message here rather than at checkout
 	await buyer.goto( `${ url }/?page_id=${ await pageId( buyer, 'checkout' ) }` );
 	await buyer.waitForSelector( '#email', { timeout: 30000 } );
 	await buyer.fill( '#email', 'buyer@example.com' );
@@ -39,12 +40,14 @@ try {
 	await file.setInputFiles( '/tmp/receipt.png' );
 	await Promise.all( [ buyer.waitForURL( /ahwt=sent/ ), buyer.locator( '.ahwt-form button[type=submit]' ).click() ] );
 	say( await buyer.locator( '.ahwt-notice.is-ok' ).count() === 1, 'the buyer is told the picture arrived' );
+	await buyer.waitForTimeout( 1000 );
 	await shot( buyer.locator( '#ahwt' ), 'sent' );
 
 	const phone = await ( await browser.newContext( { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, storageState: await buyer.context().storageState() } ) ).newPage();
 	await phone.goto( buyer.url() );
 	const over = await phone.evaluate( () => document.querySelector( '#ahwt' ).scrollWidth - document.querySelector( '#ahwt' ).clientWidth );
-	say( over <= 0, 'the box fits a phone' );
+	const lines = await phone.locator( '.ahwt-value' ).evaluateAll( ( all ) => all.map( ( v ) => v.getClientRects().length ) );
+	say( over <= 0 && lines.every( ( n ) => n === 1 ), 'the box fits a phone and no number is broken' );
 	await shot( phone.locator( '#ahwt' ), 'phone' );
 
 	const shop = await ( await browser.newContext( { viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 2 } ) ).newPage();

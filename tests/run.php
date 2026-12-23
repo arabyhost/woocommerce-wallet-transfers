@@ -96,6 +96,7 @@ $check( 'an SVG is refused', 'type' === AHWT_Receipts::store( $order, $raw( '<sv
 $check( 'an empty choice is told', 'none' === AHWT_Receipts::store( $order, array( 'error' => UPLOAD_ERR_NO_FILE, 'tmp_name' => '' ) ) );
 $big = $picture( 3 );
 file_put_contents( $big['tmp_name'], str_repeat( 'x', 5242881 ), FILE_APPEND );
+clearstatcache();
 $check( 'a picture over 5 MB is refused', 'size' === AHWT_Receipts::store( $order, $big ) );
 $check( 'a picture is taken', 'sent' === AHWT_Receipts::store( $order, $picture( 10, '../../evil.php' ) ) );
 $order = $fresh( $order );

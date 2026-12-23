@@ -24,13 +24,16 @@
 	list-style: none;
 }
 .ahwt-ways li {
-	display: grid;
-	grid-template-columns: minmax(8em, 1fr) auto auto;
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.25em 1em;
+	gap: 0.5em 1em;
 	margin: 0;
 	padding-block: 0.75em;
 	border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.ahwt-way {
+	flex: 1 1 8em;
 }
 .ahwt-value {
 	font-variant-numeric: tabular-nums;
@@ -78,10 +81,10 @@
 	max-width: 100%;
 }
 @media (max-width: 480px) {
-	.ahwt-ways li {
-		grid-template-columns: 1fr auto;
-	}
 	.ahwt-way {
-		grid-column: 1 / -1;
+		flex-basis: 100%;
+	}
+	.ahwt-value {
+		flex: 1 1 auto;
 	}
 }

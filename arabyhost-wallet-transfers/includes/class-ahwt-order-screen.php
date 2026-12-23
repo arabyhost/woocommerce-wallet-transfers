@@ -99,7 +99,7 @@ class AHWT_Order_Screen {
 			);
 		};
 		echo '<p>' . esc_html__( 'Look for the amount in your own wallet or bank app before you approve: a picture can be edited.', 'arabyhost-wallet-transfers' ) . '</p>';
-		echo '<p><a class="button button-primary" href="' . esc_url( $decide( 'accept' ) ) . '">' . esc_html__( 'The money arrived', 'arabyhost-wallet-transfers' ) . '</a> ';
+		echo '<p style="display:flex;flex-wrap:wrap;gap:8px"><a class="button button-primary" href="' . esc_url( $decide( 'accept' ) ) . '">' . esc_html__( 'The money arrived', 'arabyhost-wallet-transfers' ) . '</a>';
 		if ( array_filter( $receipts, array( __CLASS__, 'is_new' ) ) ) {
 			echo '<a class="button" href="' . esc_url( $decide( 'refuse' ) ) . '">' . esc_html__( 'Ask for another picture', 'arabyhost-wallet-transfers' ) . '</a>';
 		}

@@ -56,7 +56,7 @@ $last = end( $receipts );
 			</p>
 		<?php endif; ?>
 
-		<?php if ( $last && 'new' === $last['state'] ) : ?>
+		<?php if ( $last && 'new' === $last['state'] && ! ( $notice && $notice['ok'] ) ) : ?>
 			<p class="ahwt-state"><?php esc_html_e( 'Your picture is with us and the transfer is being checked. You can send another one if the first was not clear.', 'arabyhost-wallet-transfers' ); ?></p>
 		<?php elseif ( $last && 'refused' === $last['state'] ) : ?>
 			<p class="ahwt-state is-bad"><?php esc_html_e( 'The last picture was not accepted. See our note on the order, then send another one.', 'arabyhost-wallet-transfers' ); ?></p>
