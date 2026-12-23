@@ -1,0 +1,228 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ArabyHost Wallet Transfers for WooCommerce 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Settings"
+msgstr ""
+
+msgid "Wallet and InstaPay transfers"
+msgstr ""
+
+msgid "The buyer transfers the total to your wallet or InstaPay address and uploads a picture of the transfer. You approve it from the order. No fee and no other company in between."
+msgstr ""
+
+msgid "Enable"
+msgstr ""
+
+msgid "Take wallet and InstaPay transfers at checkout"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "What the buyer reads at checkout."
+msgstr ""
+
+msgid "Vodafone Cash, InstaPay or another wallet"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "One or two sentences under the title."
+msgstr ""
+
+msgid "Place the order, transfer the total from your phone, then upload a picture of the transfer. We start on your order once we see it."
+msgstr ""
+
+msgid "Where buyers transfer to"
+msgstr ""
+
+msgid "Fill in the ones you use. An empty one is not shown."
+msgstr ""
+
+msgid "InstaPay link"
+msgstr ""
+
+msgid "Optional. The payment link from your InstaPay app: a buyer on a phone opens the app with one tap."
+msgstr ""
+
+msgid "Account holder"
+msgstr ""
+
+msgid "Optional. The name the buyer sees in the app before confirming, so they know the number is yours."
+msgstr ""
+
+#, php-format
+msgid "%1$s was not saved: “%2$s” does not look right."
+msgstr ""
+
+msgid "Your store does not sell in Egyptian pounds. These wallets take pounds only, so buyers do not see this method until the store currency is EGP."
+msgstr ""
+
+msgid "Add at least one number or InstaPay address below: until then buyers do not see this method."
+msgstr ""
+
+msgid "Waiting for the transfer and its receipt."
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+#, php-format
+msgid "Transfer %s to one of these:"
+msgstr ""
+
+msgid "Then upload a picture of the transfer:"
+msgstr ""
+
+msgid "open the order"
+msgstr ""
+
+msgid "Transfer receipt"
+msgstr ""
+
+msgid "This order was not paid by transfer."
+msgstr ""
+
+msgid "The buyer has not uploaded a picture yet."
+msgstr ""
+
+msgid "Waiting for you"
+msgstr ""
+
+msgid "Accepted"
+msgstr ""
+
+msgid "Not accepted"
+msgstr ""
+
+msgid "Picture of the transfer"
+msgstr ""
+
+#, php-format
+msgid "The very same picture was already used on order #%d."
+msgstr ""
+
+msgid "Look for the amount in your own wallet or bank app before you approve: a picture can be edited."
+msgstr ""
+
+msgid "The money arrived"
+msgstr ""
+
+msgid "Ask for another picture"
+msgstr ""
+
+msgid "This order could not be found."
+msgstr ""
+
+msgid "The picture is no longer there."
+msgstr ""
+
+#, php-format
+msgid "Transfer approved by %s."
+msgstr ""
+
+#, php-format
+msgid "We could not match your transfer with this order. Please send a clear picture that shows the amount, the date and the number you sent it to: %s"
+msgstr ""
+
+msgid "Receipt"
+msgstr ""
+
+msgid "To check"
+msgstr ""
+
+msgid "Checked"
+msgstr ""
+
+msgid "None yet"
+msgstr ""
+
+msgid "The buyer uploaded a picture of the transfer."
+msgstr ""
+
+#, php-format
+msgid "Transfer receipt for order #%s"
+msgstr ""
+
+#, php-format
+msgid "A buyer uploaded a picture of the transfer for order #%1$s (%2$s). Check that the money arrived, then approve it from the order."
+msgstr ""
+
+msgid "Open the order"
+msgstr ""
+
+msgid "We received your picture. We will check the transfer and start on your order."
+msgstr ""
+
+msgid "No picture arrived. Choose the picture, then press send."
+msgstr ""
+
+msgid "The picture is larger than 5 MB. A screenshot is enough."
+msgstr ""
+
+msgid "That file is not a JPG, PNG or WebP picture."
+msgstr ""
+
+msgid "This order already has enough pictures. We are checking them."
+msgstr ""
+
+msgid "This order no longer waits for a transfer."
+msgstr ""
+
+msgid "The page was open for too long. Send the picture again."
+msgstr ""
+
+msgid "The picture could not be saved. Try again, or contact the shop."
+msgstr ""
+
+msgid "Vodafone Cash"
+msgstr ""
+
+msgid "InstaPay"
+msgstr ""
+
+msgid "Orange Cash"
+msgstr ""
+
+msgid "e& money (Etisalat Cash)"
+msgstr ""
+
+msgid "WE Pay"
+msgstr ""
+
+msgid "Transfer the total"
+msgstr ""
+
+msgid "We received your transfer. Thank you."
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Open the app"
+msgstr ""
+
+#, php-format
+msgid "The app shows this name before you confirm: %s"
+msgstr ""
+
+msgid "Your picture is with us and the transfer is being checked. You can send another one if the first was not clear."
+msgstr ""
+
+msgid "The last picture was not accepted. See our note on the order, then send another one."
+msgstr ""
+
+msgid "Picture of the transfer (JPG, PNG or WebP, up to 5 MB)"
+msgstr ""
+
+msgid "Send the picture"
+msgstr ""
+

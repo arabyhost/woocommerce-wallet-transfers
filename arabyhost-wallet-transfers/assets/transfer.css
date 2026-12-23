@@ -1,0 +1,87 @@
+/* The transfer box on the order page. Colours come from the theme's own text colour, so it fits light and dark themes. */
+.ahwt {
+	margin-block: 2em;
+	padding: 1.5em;
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	border-radius: 8px;
+}
+.ahwt .ahwt-title {
+	margin-block: 0 0.75em;
+}
+.ahwt-amount {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5em;
+}
+.ahwt-amount strong {
+	font-size: 1.5em;
+}
+.ahwt .ahwt-ways {
+	margin: 1em 0;
+	padding: 0;
+	list-style: none;
+}
+.ahwt-ways li {
+	display: grid;
+	grid-template-columns: minmax(8em, 1fr) auto auto;
+	align-items: center;
+	gap: 0.25em 1em;
+	margin: 0;
+	padding-block: 0.75em;
+	border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.ahwt-value {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+.ahwt-do {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+}
+.ahwt-copy,
+.ahwt-open {
+	padding: 0.4em 0.9em;
+	border: 1px solid currentColor;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.875em;
+	line-height: 1.4;
+	text-decoration: none;
+	cursor: pointer;
+}
+.ahwt-notice,
+.ahwt-state {
+	padding: 0.75em 1em;
+	border-inline-start: 3px solid currentColor;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.ahwt-notice.is-bad,
+.ahwt-state.is-bad {
+	border-inline-start-color: #b32d2e;
+}
+.ahwt-notice.is-ok {
+	border-inline-start-color: #1a7f37;
+}
+.ahwt-form {
+	display: grid;
+	gap: 0.75em;
+	justify-items: start;
+	margin-block-start: 1.25em;
+}
+.ahwt-form input[type="file"] {
+	max-width: 100%;
+}
+@media (max-width: 480px) {
+	.ahwt-ways li {
+		grid-template-columns: 1fr auto;
+	}
+	.ahwt-way {
+		grid-column: 1 / -1;
+	}
+}

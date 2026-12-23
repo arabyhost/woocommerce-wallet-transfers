@@ -1,0 +1,71 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wordpress:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '7.4', wp: '6.4', wc: '8.2.0', tables: 'no' }
+          - { php: '8.2', wp: '6.8', wc: '10.0.0', tables: 'yes' }
+          - { php: '8.4', wp: 'latest', wc: 'latest', tables: 'yes' }
+    name: PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }}, WooCommerce ${{ matrix.wc }}
+    services:
+      mysql:
+        image: mysql:8.0
+        env: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: wp }
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      SITE: /tmp/site
+      URL: http://127.0.0.1:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', extensions: 'mysqli, gd, intl', tools: wp-cli, ini-values: 'memory_limit=512M, display_errors=stderr, error_reporting=E_ALL' }
+      - name: Syntax
+        run: find arabyhost-wallet-transfers tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: WordPress with WooCommerce
+        run: |
+          mkdir -p "$SITE" && cd "$SITE"
+          wp core download --version=${{ matrix.wp }} --quiet
+          wp config create --dbhost=127.0.0.1 --dbname=wp --dbuser=root --dbpass=root --skip-check --extra-php <<'PHP'
+          define( 'WP_DEBUG', true );
+          define( 'WP_DEBUG_DISPLAY', false );
+          define( 'WP_DEBUG_LOG', '/tmp/debug.log' );
+          define( 'DISABLE_WP_CRON', true );
+          PHP
+          wp core install --url="$URL" --title=Shop --admin_user=shop --admin_password="$(openssl rand -hex 12)" --admin_email=shop@example.com --skip-email
+          if [ "${{ matrix.wc }}" = latest ]; then wp plugin install woocommerce --activate; else wp plugin install woocommerce --version=${{ matrix.wc }} --activate; fi
+          wp option update woocommerce_custom_orders_table_enabled ${{ matrix.tables }}
+          wp option update woocommerce_coming_soon no
+          cp -r "$GITHUB_WORKSPACE/arabyhost-wallet-transfers" wp-content/plugins/
+          wp plugin activate arabyhost-wallet-transfers
+      - name: Checks inside WordPress
+        run: cd "$SITE" && wp eval-file "$GITHUB_WORKSPACE/tests/run.php"
+      - name: Checks over HTTP
+        run: |
+          cd "$SITE" && (wp server --host=127.0.0.1 --port=8080 > /tmp/server.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s -o /dev/null "$URL" && break; sleep 1; done
+          bash "$GITHUB_WORKSPACE/tests/http.sh" "$SITE" "$URL"
+      - name: Nothing of ours in the debug log
+        if: always()
+        run: |
+          touch /tmp/debug.log
+          if grep -i 'arabyhost-wallet-transfers\|ahwt' /tmp/debug.log; then exit 1; fi
+          echo clean
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./arabyhost-wallet-transfers
+          slug: arabyhost-wallet-transfers

@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ArabyHost Wallet Transfers for WooCommerce 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Wallet and InstaPay transfers"
+msgstr "تحويلات المحافظ وإنستاباي"
+
+msgid "The buyer transfers the total to your wallet or InstaPay address and uploads a picture of the transfer. You approve it from the order. No fee and no other company in between."
+msgstr "يحوّل المشتري إجمالي الطلب إلى محفظتك أو عنوانك على إنستاباي ويرفع صورة التحويل، وأنت توافق عليه من صفحة الطلب. دون عمولة ودون شركة وسيطة."
+
+msgid "Enable"
+msgstr "تفعيل"
+
+msgid "Take wallet and InstaPay transfers at checkout"
+msgstr "استقبال تحويلات المحافظ وإنستاباي في صفحة الدفع"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "What the buyer reads at checkout."
+msgstr "ما يقرؤه المشتري في صفحة الدفع."
+
+msgid "Vodafone Cash, InstaPay or another wallet"
+msgstr "فودافون كاش أو إنستاباي أو محفظة أخرى"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "One or two sentences under the title."
+msgstr "جملة أو جملتان تحت العنوان."
+
+msgid "Place the order, transfer the total from your phone, then upload a picture of the transfer. We start on your order once we see it."
+msgstr "أكّد الطلب، ثم حوّل الإجمالي من هاتفك، ثم ارفع صورة التحويل. نبدأ في تجهيز طلبك بعد مراجعتها."
+
+msgid "Where buyers transfer to"
+msgstr "إلى أين يحوّل المشترون"
+
+msgid "Fill in the ones you use. An empty one is not shown."
+msgstr "املأ ما تستخدمه فقط. الخانة الفارغة لا تظهر للمشتري."
+
+msgid "InstaPay link"
+msgstr "رابط إنستاباي"
+
+msgid "Optional. The payment link from your InstaPay app: a buyer on a phone opens the app with one tap."
+msgstr "اختياري. رابط الدفع من تطبيق إنستاباي عندك: المشتري من الهاتف يفتح التطبيق بلمسة واحدة."
+
+msgid "Account holder"
+msgstr "اسم صاحب الحساب"
+
+msgid "Optional. The name the buyer sees in the app before confirming, so they know the number is yours."
+msgstr "اختياري. الاسم الذي يظهر للمشتري في التطبيق قبل التأكيد، ليعرف أن الرقم يخصك."
+
+#, php-format
+msgid "%1$s was not saved: “%2$s” does not look right."
+msgstr "لم يُحفظ «%1$s»: القيمة «%2$s» غير صحيحة."
+
+msgid "Your store does not sell in Egyptian pounds. These wallets take pounds only, so buyers do not see this method until the store currency is EGP."
+msgstr "متجرك لا يبيع بالجنيه المصري. هذه المحافظ تقبل الجنيه فقط، لذلك لن تظهر الطريقة للمشترين حتى تصبح عملة المتجر الجنيه المصري."
+
+msgid "Add at least one number or InstaPay address below: until then buyers do not see this method."
+msgstr "أضف رقمًا واحدًا أو عنوان إنستاباي على الأقل بالأسفل، فلن تظهر الطريقة للمشترين قبل ذلك."
+
+msgid "Waiting for the transfer and its receipt."
+msgstr "في انتظار التحويل وصورته."
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+#, php-format
+msgid "Transfer %s to one of these:"
+msgstr "حوّل %s إلى أحد هذه الحسابات:"
+
+msgid "Then upload a picture of the transfer:"
+msgstr "ثم ارفع صورة التحويل:"
+
+msgid "open the order"
+msgstr "افتح الطلب"
+
+msgid "Transfer receipt"
+msgstr "إيصال التحويل"
+
+msgid "This order was not paid by transfer."
+msgstr "هذا الطلب لم يُدفع بالتحويل."
+
+msgid "The buyer has not uploaded a picture yet."
+msgstr "لم يرفع المشتري صورة بعد."
+
+msgid "Waiting for you"
+msgstr "في انتظار مراجعتك"
+
+msgid "Accepted"
+msgstr "مقبول"
+
+msgid "Not accepted"
+msgstr "غير مقبول"
+
+msgid "Picture of the transfer"
+msgstr "صورة التحويل"
+
+#, php-format
+msgid "The very same picture was already used on order #%d."
+msgstr "هذه الصورة نفسها استُخدمت من قبل في الطلب رقم %d."
+
+msgid "Look for the amount in your own wallet or bank app before you approve: a picture can be edited."
+msgstr "تأكد من وصول المبلغ في محفظتك أو تطبيق البنك قبل الموافقة، لأن الصورة يمكن تعديلها."
+
+msgid "The money arrived"
+msgstr "وصل المبلغ"
+
+msgid "Ask for another picture"
+msgstr "اطلب صورة أخرى"
+
+msgid "This order could not be found."
+msgstr "لم نجد هذا الطلب."
+
+msgid "The picture is no longer there."
+msgstr "الصورة لم تعد موجودة."
+
+#, php-format
+msgid "Transfer approved by %s."
+msgstr "وافق %s على التحويل."
+
+#, php-format
+msgid "We could not match your transfer with this order. Please send a clear picture that shows the amount, the date and the number you sent it to: %s"
+msgstr "لم نتمكن من مطابقة تحويلك مع هذا الطلب. أرسل من فضلك صورة واضحة يظهر فيها المبلغ والتاريخ والرقم الذي حوّلت إليه: %s"
+
+msgid "Receipt"
+msgstr "الإيصال"
+
+msgid "To check"
+msgstr "للمراجعة"
+
+msgid "Checked"
+msgstr "تمت المراجعة"
+
+msgid "None yet"
+msgstr "لا يوجد بعد"
+
+msgid "The buyer uploaded a picture of the transfer."
+msgstr "رفع المشتري صورة التحويل."
+
+#, php-format
+msgid "Transfer receipt for order #%s"
+msgstr "إيصال تحويل للطلب رقم %s"
+
+#, php-format
+msgid "A buyer uploaded a picture of the transfer for order #%1$s (%2$s). Check that the money arrived, then approve it from the order."
+msgstr "رفع مشترٍ صورة تحويل للطلب رقم %1$s بقيمة %2$s. تأكد من وصول المبلغ ثم وافق عليه من صفحة الطلب."
+
+msgid "Open the order"
+msgstr "فتح الطلب"
+
+msgid "We received your picture. We will check the transfer and start on your order."
+msgstr "وصلتنا صورتك. سنراجع التحويل ونبدأ في تجهيز طلبك."
+
+msgid "No picture arrived. Choose the picture, then press send."
+msgstr "لم تصل أي صورة. اختر الصورة ثم اضغط إرسال."
+
+msgid "The picture is larger than 5 MB. A screenshot is enough."
+msgstr "حجم الصورة أكبر من 5 ميجابايت. تكفي لقطة شاشة."
+
+msgid "That file is not a JPG, PNG or WebP picture."
+msgstr "هذا الملف ليس صورة JPG أو PNG أو WebP."
+
+msgid "This order already has enough pictures. We are checking them."
+msgstr "لدينا صور كافية لهذا الطلب، ونراجعها الآن."
+
+msgid "This order no longer waits for a transfer."
+msgstr "هذا الطلب لم يعد في انتظار تحويل."
+
+msgid "The page was open for too long. Send the picture again."
+msgstr "ظلت الصفحة مفتوحة وقتًا طويلًا. أرسل الصورة مرة أخرى."
+
+msgid "The picture could not be saved. Try again, or contact the shop."
+msgstr "تعذّر حفظ الصورة. حاول مرة أخرى أو تواصل مع المتجر."
+
+msgid "Vodafone Cash"
+msgstr "فودافون كاش"
+
+msgid "InstaPay"
+msgstr "إنستاباي"
+
+msgid "Orange Cash"
+msgstr "أورنج كاش"
+
+msgid "e& money (Etisalat Cash)"
+msgstr "اتصالات كاش (e& money)"
+
+msgid "WE Pay"
+msgstr "وي باي"
+
+msgid "Transfer the total"
+msgstr "حوّل إجمالي الطلب"
+
+msgid "We received your transfer. Thank you."
+msgstr "وصلنا تحويلك. شكرًا لك."
+
+msgid "Amount"
+msgstr "المبلغ"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Open the app"
+msgstr "افتح التطبيق"
+
+#, php-format
+msgid "The app shows this name before you confirm: %s"
+msgstr "يظهر لك هذا الاسم في التطبيق قبل التأكيد: %s"
+
+msgid "Your picture is with us and the transfer is being checked. You can send another one if the first was not clear."
+msgstr "صورتك وصلتنا ونراجع التحويل الآن. يمكنك إرسال صورة أخرى إن لم تكن الأولى واضحة."
+
+msgid "The last picture was not accepted. See our note on the order, then send another one."
+msgstr "لم تُقبل الصورة الأخيرة. اقرأ ملاحظتنا على الطلب ثم أرسل صورة أخرى."
+
+msgid "Picture of the transfer (JPG, PNG or WebP, up to 5 MB)"
+msgstr "صورة التحويل (JPG أو PNG أو WebP، حتى 5 ميجابايت)"
+
+msgid "Send the picture"
+msgstr "إرسال الصورة"
+
