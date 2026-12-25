@@ -1,0 +1,9 @@
+<!-- For stores in two languages (WPML, Polylang): the two texts a shop can write itself. Everything else the buyer reads comes from the translation files. The wallet numbers and the account holder's name must stay as typed. -->
+<wpml-config>
+	<admin-texts>
+		<key name="woocommerce_ahwt_wallet_settings">
+			<key name="title" />
+			<key name="description" />
+		</key>
+	</admin-texts>
+</wpml-config>

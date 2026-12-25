@@ -4,7 +4,7 @@ Tags: woocommerce, payment gateway, egypt, mobile wallet, bank transfer
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,9 @@ In the e-mail they got after ordering, or on the order in My Account.
 3. The settings.
 
 == Changelog ==
+
+= 1.0.1 =
+* Stores in two languages: a wpml-config.xml, so WPML and Polylang offer the title and description you typed for translation.
 
 = 1.0.0 =
 * First version.

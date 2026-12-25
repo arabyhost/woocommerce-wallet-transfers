@@ -58,6 +58,12 @@ jobs:
           cd "$SITE" && (wp server --host=127.0.0.1 --port=8080 > /tmp/server.log 2>&1 &)
           for i in $(seq 1 30); do curl -s -o /dev/null "$URL" && break; sleep 1; done
           bash "$GITHUB_WORKSPACE/tests/http.sh" "$SITE" "$URL"
+      - name: A store in two languages
+        if: matrix.wp == 'latest'
+        run: |
+          cd "$SITE" && wp plugin install polylang --activate
+          wp eval-file "$GITHUB_WORKSPACE/tests/two-languages.php" add
+          wp eval-file "$GITHUB_WORKSPACE/tests/two-languages.php"
       - name: Nothing of ours in the debug log
         if: always()
         run: |

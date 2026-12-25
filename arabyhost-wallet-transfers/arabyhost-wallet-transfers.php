@@ -3,7 +3,7 @@
  * Plugin Name:          ArabyHost Wallet Transfers for WooCommerce
  * Plugin URI:           https://arabyhost.com/en/guides/woocommerce-vodafone-cash-instapay/
  * Description:          Take Vodafone Cash, InstaPay and other Egyptian wallet transfers at checkout. The buyer sees your number and the exact amount, uploads a picture of the transfer, and you approve it from the order.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AHWT_VERSION', '1.0.0' );
+define( 'AHWT_VERSION', '1.0.1' );
 define( 'AHWT_FILE', __FILE__ );
 define( 'AHWT_ID', 'ahwt_wallet' );
 

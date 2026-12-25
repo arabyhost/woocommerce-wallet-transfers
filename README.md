@@ -33,6 +33,7 @@ Needs WordPress 6.4, WooCommerce 8.2 and PHP 7.4 or newer, and a store that sell
 - **The same receipt twice.** If the very same picture was used on another order, the order screen says so and names that order.
 - **Private pictures.** Receipts never go to the media library and have no public address. Only people who may edit orders can open them. They go when the order is deleted or the buyer's personal data is erased.
 - **Files that are not pictures.** The type is read from the file itself, not from its name.
+- **A store in two languages.** Our texts follow the page's language. The title and description you type yourself are named in [`wpml-config.xml`](arabyhost-wallet-transfers/wpml-config.xml), so WPML and Polylang can translate them; the wallet numbers stay as typed.
 
 It does **not** confirm transfers by itself: a picture can be edited, so look for the amount in your own wallet or bank app first.
 
@@ -42,7 +43,7 @@ It does **not** confirm transfers by itself: a picture can be edited, so look fo
 
 ## Tests
 
-Every change runs on WordPress 6.4, 6.8 and the latest version, with WooCommerce 8.2, 10.0 and the latest version, on PHP 7.4, 8.2 and 8.4, including a real upload over HTTP. A real browser then buys, uploads and approves in English and in Arabic: see [`tests/`](tests).
+Every change runs on WordPress 6.4, 6.8 and the latest version, with WooCommerce 8.2, 10.0 and the latest version, on PHP 7.4, 8.2 and 8.4, including a real upload over HTTP, and a store in Arabic and English with Polylang. A real browser then buys, uploads and approves in English and in Arabic: see [`tests/`](tests).
 
 ## Who makes it
 
