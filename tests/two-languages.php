@@ -9,7 +9,7 @@
 // phpcs:disable
 $model     = PLL()->model;
 $languages = isset( $model->languages ) && is_object( $model->languages ) && method_exists( $model->languages, 'add' ) ? $model->languages : null;
-foreach ( array( array( 'English', 'en', 'en_US', 0, 'us' ), array( 'العربية', 'ar', 'ar', 1, 'arab' ) ) as $n => $l ) {
+foreach ( array( array( 'English', 'en', 'en_US', 0, '' ), array( 'العربية', 'ar', 'ar', 1, '' ) ) as $n => $l ) {
 	$one   = array( 'name' => $l[0], 'slug' => $l[1], 'locale' => $l[2], 'rtl' => $l[3], 'term_group' => $n, 'flag' => $l[4] );
 	$added = $languages ? $languages->add( $one ) : $model->add_language( $one );
 	if ( is_wp_error( $added ) ) {
