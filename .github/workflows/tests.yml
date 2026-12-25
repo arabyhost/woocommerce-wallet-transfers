@@ -62,8 +62,7 @@ jobs:
         if: matrix.wp == 'latest'
         run: |
           cd "$SITE" && wp plugin install polylang --activate
-          wp eval-file "$GITHUB_WORKSPACE/tests/two-languages.php" add
-          wp eval-file "$GITHUB_WORKSPACE/tests/two-languages.php"
+          bash "$GITHUB_WORKSPACE/tests/two-languages.sh" "$SITE" "$URL"
       - name: Nothing of ours in the debug log
         if: always()
         run: |
