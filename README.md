@@ -31,7 +31,7 @@ Needs WordPress 6.4, WooCommerce 8.2 and PHP 7.4 or newer, and a store that sell
 
 - **Wrong numbers.** The settings refuse a number that is not an Egyptian mobile number, or an InstaPay address that is not one.
 - **The same receipt twice.** If the very same picture was used on another order, the order screen says so and names that order.
-- **Private pictures.** Receipts never go to the media library and have no public address. Only people who may edit orders can open them. They go when the order is deleted or the buyer's personal data is erased.
+- **Private pictures.** Receipts never go to the media library. Each one is encrypted before it is written to the disk, with a key kept with its order, so the file by itself shows nothing on any web server. Only people who may edit orders can open the picture. They go when the order is deleted or the buyer's personal data is erased.
 - **Files that are not pictures.** The type is read from the file itself, not from its name.
 - **A store in two languages.** Our texts follow the page's language. The title and description you type yourself are named in [`wpml-config.xml`](arabyhost-wallet-transfers/wpml-config.xml), so WPML and Polylang can translate them; the wallet numbers stay as typed.
 

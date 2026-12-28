@@ -4,7 +4,7 @@ Tags: woocommerce, payment gateway, egypt, mobile wallet, bank transfer
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ It does not confirm transfers by itself. A picture can be edited, so look for th
 
 = Privacy =
 
-Receipts show names and numbers, so they do not go to the media library and have no public address. Only people who may edit orders can open them. They are deleted with the order, and when WooCommerce erases the buyer's personal data. The plugin sends nothing to ArabyHost or to anyone else.
+Receipts show names and numbers, so they do not go to the media library. Each one is encrypted before it is written to the disk, with a key that is kept with its order, so the file by itself shows nothing. Only people who may edit orders can open the picture, from the order. Receipts are deleted with the order, and when WooCommerce erases the buyer's personal data. The plugin sends nothing to ArabyHost or to anyone else.
 
 The names Vodafone Cash, InstaPay, Orange Cash, e& money and WE Pay belong to their owners. This plugin is not made or approved by them.
 
@@ -70,7 +70,7 @@ No. The money goes from the buyer to your wallet or bank account directly. The w
 
 = My site runs on nginx. Are the receipts still private? =
 
-The folder has a random name and every file has a random 32-character name, and neither is ever shown on a page. On Apache and LiteSpeed the folder is closed by .htaccess too. On nginx, add a rule that denies `/wp-content/uploads/ahwt-` for full closure.
+Yes, and there is nothing to set up. Receipts are encrypted before they are written, so privacy does not depend on the web server: a file opened by its address is unreadable. On Apache and LiteSpeed the folder is closed by .htaccess as well.
 
 = Where do buyers find the upload form again? =
 
@@ -83,6 +83,9 @@ In the e-mail they got after ordering, or on the order in My Account.
 3. The settings.
 
 == Changelog ==
+
+= 1.1.0 =
+* Receipts are encrypted before they are written to the disk, so they are private on every web server without a rule of your own. Pictures taken by version 1.0 still open.
 
 = 1.0.1 =
 * Stores in two languages: a wpml-config.xml, so WPML and Polylang offer the title and description you typed for translation.

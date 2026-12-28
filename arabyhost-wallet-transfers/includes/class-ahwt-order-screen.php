@@ -139,18 +139,18 @@ class AHWT_Order_Screen {
 	public static function picture() {
 		$order = self::asked( 'ahwt_receipt' );
 		$file  = isset( $_GET['file'] ) ? sanitize_file_name( wp_unslash( $_GET['file'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked in asked().
-		$path  = AHWT_Receipts::path( $order, $file );
-		$info  = '' !== $path ? getimagesize( $path ) : false;
+		$bytes = AHWT_Receipts::read( $order, $file );
+		$info  = '' !== $bytes ? getimagesizefromstring( $bytes ) : false;
 		if ( ! $info || ! in_array( $info['mime'], AHWT_Receipts::TYPES, true ) ) {
 			wp_die( esc_html__( 'The picture is no longer there.', 'arabyhost-wallet-transfers' ), '', array( 'response' => 404 ) );
 		}
 		nocache_headers();
 		header( 'Content-Type: ' . $info['mime'] );
-		header( 'Content-Length: ' . filesize( $path ) );
+		header( 'Content-Length: ' . strlen( $bytes ) );
 		header( 'Content-Disposition: inline; filename="receipt-' . $order->get_id() . '"' );
 		header( 'X-Content-Type-Options: nosniff' );
 		header( "Content-Security-Policy: default-src 'none'" );
-		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- streaming a private picture.
+		echo $bytes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the bytes of a picture, whose type was just read from them.
 		exit;
 	}
 

@@ -18,3 +18,12 @@ r=$(curl -s -o "$out" -w '%{http_code}' "$url/wp-admin/admin-post.php?action=ahw
 file -b --mime-type "$out" | grep -q image/ && { echo "FAIL a visitor read the picture"; exit 1; } || echo "ok   a visitor cannot open the picture ($r)"
 r=$(curl -s -o /dev/null -w '%{http_code}' "$url/wp-admin/admin-post.php?action=ahwt_decide&order=$id&what=accept")
 [ "$(wp eval "echo wc_get_order($id)->get_status();")" = on-hold ] && echo "ok   a visitor cannot approve ($r)" || { echo "FAIL a visitor approved"; exit 1; }
+folder=$(wp eval 'echo basename(AHWT_Receipts::folder());')
+r=$(curl -s -o "$out" -w '%{http_code}' "$url/wp-content/uploads/$folder/$file")   # this server reads no .htaccess, as nginx does not
+[[ $r == 200 ]] || { echo "FAIL the test could not fetch the file itself: $r"; exit 1; }
+file -b --mime-type "$out" | grep -q image/ && { echo "FAIL the file shows the picture"; exit 1; } || echo "ok   the file by its own address is unreadable"
+pass=$(openssl rand -hex 12); wp user update shop --user_pass="$pass" --skip-email > /dev/null; admin=$(mktemp)
+curl -s -o /dev/null -c "$admin" -b "wordpress_test_cookie=WP%20Cookie%20check" --data-urlencode log=shop --data-urlencode "pwd=$pass" -d testcookie=1 "$url/wp-login.php"
+link=$(curl -sL -b "$admin" "$(wp eval "echo wc_get_order($id)->get_edit_order_url();")" | grep -oE 'https?://[^"]*ahwt_receipt[^"]*' | head -1 | sed 's/&amp;/\&/g; s/&#038;/\&/g')
+curl -s -b "$admin" -o "$out" "$link"
+cmp -s "$out" /tmp/receipt.png && echo "ok   the shop sees the picture on the order" || { echo "FAIL the shop cannot read it"; exit 1; }

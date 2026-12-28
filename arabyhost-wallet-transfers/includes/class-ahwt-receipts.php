@@ -8,7 +8,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A receipt shows a name, a number and a balance, so no file here has a public address.
+ * A receipt shows a name, a number and a balance, so it is sealed before it reaches the disk. The key stays with the order:
+ * whoever gets hold of the file alone, on any web server, sees nothing.
  */
 class AHWT_Receipts {
 
@@ -37,7 +38,7 @@ class AHWT_Receipts {
 	 * The receipts of an order, oldest first.
 	 *
 	 * @param WC_Order $order Order.
-	 * @return array<int, array{file: string, type: string, at: int, state: string, same: int}>
+	 * @return array<int, array{file: string, key?: string, type: string, at: int, state: string, same: int}>
 	 */
 	public static function of( $order ) {
 		$list = $order->get_meta( self::META );
@@ -136,16 +137,21 @@ class AHWT_Receipts {
 		if ( false === $ext ) {
 			return 'type';
 		}
-		$folder = self::folder();
-		$name   = $order->get_id() . '-' . strtolower( wp_generate_password( 32, false ) ) . '.' . strtok( $ext, '|' );
-		$hash   = hash_file( 'sha256', $file['tmp_name'] );
-		// phpcs:ignore Generic.PHP.ForbiddenFunctions.Found, WordPress.WP.AlternativeFunctions -- a private folder outside the media library, which wp_handle_upload() cannot write to.
-		if ( '' === $folder || ! copy( $file['tmp_name'], $folder . '/' . $name ) ) {
+		$folder  = self::folder();
+		$name    = $order->get_id() . '-' . strtolower( wp_generate_password( 32, false ) ) . '.bin';
+		$picture = (string) file_get_contents( $file['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- PHP's own temporary file.
+		$hash    = hash( 'sha256', $picture );
+		$key     = random_bytes( SODIUM_CRYPTO_SECRETBOX_KEYBYTES );
+		$nonce   = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
+		$sealed  = $nonce . sodium_crypto_secretbox( $picture, $nonce, $key );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a private folder outside the media library, which wp_handle_upload() cannot write to.
+		if ( '' === $folder || strlen( $sealed ) !== file_put_contents( $folder . '/' . $name, $sealed ) ) {
 			return 'failed';
 		}
 
 		$list[] = array(
 			'file'  => $name,
+			'key'   => bin2hex( $key ),
 			'type'  => $info['mime'],
 			'at'    => time(),
 			'state' => 'new',
@@ -254,6 +260,31 @@ class AHWT_Receipts {
 		}
 
 		return '';
+	}
+
+	/**
+	 * One receipt of this order as the picture it was, or an empty string.
+	 *
+	 * @param WC_Order $order Order.
+	 * @param string   $file  File name.
+	 * @return string
+	 */
+	public static function read( $order, $file ) {
+		$path = self::path( $order, $file );
+		if ( '' === $path ) {
+			return '';
+		}
+		$bytes   = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local file.
+		$receipt = current( wp_list_filter( self::of( $order ), array( 'file' => $file ) ) );
+		if ( empty( $receipt['key'] ) ) {
+			return $bytes; // Taken by version 1.0, which did not seal.
+		}
+		$size    = SODIUM_CRYPTO_SECRETBOX_NONCEBYTES;
+		$picture = strlen( $bytes ) > $size + SODIUM_CRYPTO_SECRETBOX_MACBYTES
+			? sodium_crypto_secretbox_open( substr( $bytes, $size ), substr( $bytes, 0, $size ), (string) hex2bin( $receipt['key'] ) )
+			: false;
+
+		return is_string( $picture ) ? $picture : '';
 	}
 
 	/**

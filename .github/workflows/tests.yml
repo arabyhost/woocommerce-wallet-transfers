@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '${{ matrix.php }}', extensions: 'mysqli, gd, intl', tools: wp-cli, ini-values: 'sendmail_path=/bin/true, memory_limit=512M, display_errors=stderr, error_reporting=E_ALL' }
+        with: { php-version: '${{ matrix.php }}', extensions: "mysqli, gd, intl${{ matrix.php == '7.4' && ', :sodium' || '' }}", tools: wp-cli, ini-values: 'sendmail_path=/bin/true, memory_limit=512M, display_errors=stderr, error_reporting=E_ALL' }
       - name: Syntax
         run: find arabyhost-wallet-transfers tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: WordPress with WooCommerce
@@ -73,9 +73,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: bash wordpress-org.sh /tmp/org && cp -r /tmp/org ./org && find org -name '*.php' -print0 | xargs -0 -n1 php -l
       - uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: ./arabyhost-wallet-transfers
+          build-dir: ./org/arabyhost-wallet-transfers
           slug: arabyhost-wallet-transfers
   browser:
     runs-on: ubuntu-latest
