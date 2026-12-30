@@ -1,0 +1,59 @@
+name: WordPress.org
+
+# Puts the released version on WordPress.org. "try" shows what would change there and sends nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        description: What to do
+        type: choice
+        options: [try, publish]
+        default: try
+
+permissions:
+  contents: read
+
+concurrency: wordpress-org
+
+env:
+  SLUG: arabyhost-wallet-transfers
+  SVN_USER: arabyhost
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subversion
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq subversion > /dev/null
+      - name: Package
+        run: |
+          bash wordpress-org.sh build
+          v="$(sed -n 's/^Stable tag: //p' "build/$SLUG/readme.txt")"
+          grep -q "Version: *$v$" "build/$SLUG/$SLUG.php"
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          find "build/$SLUG" -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Put it beside what is on WordPress.org
+        run: |
+          svn checkout -q "https://plugins.svn.wordpress.org/$SLUG" svn --depth immediates
+          svn update -q svn/trunk svn/assets --set-depth infinity
+          rsync -r --delete --exclude .svn "build/$SLUG/" svn/trunk/
+          rsync -r --delete --exclude .svn .wordpress-org/ svn/assets/
+          cd svn
+          svn status | sed -n 's/^! *//p' | xargs -r -d '\n' svn rm -q
+          svn add -q --force trunk assets
+          find assets -name '*.png' -exec svn propset -q svn:mime-type image/png {} +
+          if svn ls "https://plugins.svn.wordpress.org/$SLUG/tags/$VERSION" > /dev/null 2>&1; then
+            echo "Version $VERSION has its tag already: only trunk and pictures change."
+          else
+            svn copy -q trunk "tags/$VERSION"
+          fi
+          svn status
+      - name: Send
+        if: inputs.send == 'publish'
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          test -n "$SVN_PASSWORD" || { echo "The secret SVN_PASSWORD is missing."; exit 1; }
+          cd svn
+          printf '%s' "$SVN_PASSWORD" | svn commit -m "Version $VERSION" --username "$SVN_USER" --password-from-stdin --no-auth-cache --non-interactive

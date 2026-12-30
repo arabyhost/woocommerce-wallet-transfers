@@ -58,6 +58,8 @@ Works with the classic checkout, the block checkout and WooCommerce's high-perfo
 
 Your store currency has to be the Egyptian pound (EGP): these wallets take pounds only.
 
+A guide with pictures is on our site in [English](https://arabyhost.com/en/guides/woocommerce-vodafone-cash-instapay/) and [Arabic](https://arabyhost.com/guides/woocommerce-vodafone-cash-instapay/).
+
 == Frequently Asked Questions ==
 
 = Why does the method not show at checkout? =
