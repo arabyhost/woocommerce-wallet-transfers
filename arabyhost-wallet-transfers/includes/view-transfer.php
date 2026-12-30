@@ -35,7 +35,14 @@ $last = end( $receipts );
 		<ul class="ahwt-ways">
 			<?php foreach ( $ways as $way ) : ?>
 				<li>
-					<span class="ahwt-way"><?php echo esc_html( $way['name'] ); ?></span>
+					<span class="ahwt-way">
+						<?php if ( 'instapay' === $way['key'] ) : ?>
+							<svg class="ahwt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5h14M14.5 5 18 8.5 14.5 12M20 15.5H6M9.5 12 6 15.5 9.5 19"/></svg>
+						<?php else : ?>
+							<svg class="ahwt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M10.8 17.8h2.4"/></svg>
+						<?php endif; ?>
+						<?php echo esc_html( $way['name'] ); ?>
+					</span>
 					<bdi class="ahwt-value" dir="ltr"><?php echo esc_html( $way['value'] ); ?></bdi>
 					<span class="ahwt-do">
 						<button type="button" class="ahwt-copy" data-copy="<?php echo esc_attr( $way['value'] ); ?>"><?php esc_html_e( 'Copy', 'arabyhost-wallet-transfers' ); ?></button>
@@ -63,8 +70,12 @@ $last = end( $receipts );
 		<?php endif; ?>
 
 		<form class="ahwt-form" method="post" enctype="multipart/form-data">
-			<label for="ahwt-file"><?php esc_html_e( 'Picture of the transfer (JPG, PNG or WebP, up to 5 MB)', 'arabyhost-wallet-transfers' ); ?></label>
-			<input type="file" id="ahwt-file" name="ahwt_file" accept="image/jpeg,image/png,image/webp" required>
+			<div class="ahwt-drop">
+				<svg class="ahwt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><circle cx="9" cy="9.8" r="1.6"/><path d="m4 17 4.8-4.4 3.2 2.9 3.4-3.6 4.6 4.6"/></svg>
+				<label for="ahwt-file"><?php esc_html_e( 'Picture of the transfer (JPG, PNG or WebP, up to 5 MB)', 'arabyhost-wallet-transfers' ); ?></label>
+				<input type="file" id="ahwt-file" name="ahwt_file" accept="image/jpeg,image/png,image/webp" required>
+				<span class="ahwt-picked" aria-live="polite" hidden><img alt=""><bdi></bdi></span>
+			</div>
 			<input type="hidden" name="ahwt_order" value="<?php echo esc_attr( (string) $order->get_id() ); ?>">
 			<input type="hidden" name="ahwt_key" value="<?php echo esc_attr( $order->get_order_key() ); ?>">
 			<?php if ( is_wc_endpoint_url( 'view-order' ) ) : ?>

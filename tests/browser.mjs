@@ -32,6 +32,7 @@ try {
 	await shot( buyer, 'checkout' );
 	await buyer.click( '.wc-block-components-checkout-place-order-button' );
 	await buyer.waitForSelector( '#ahwt', { timeout: 45000 } );
+	await buyer.waitForTimeout( 1500 ); // the theme fades from one page to the next
 	const box = buyer.locator( '#ahwt' );
 	const text = await box.innerText();
 	say( /01012345678/.test( text ) && /1[,٬.]?250/.test( text ), 'the order page shows the number and the amount' );
@@ -39,6 +40,22 @@ try {
 	await shot( box, 'order' );
 	const file = buyer.locator( '#ahwt-file' );
 	await file.setInputFiles( '/tmp/receipt.png' );
+	const picked = box.locator( '.ahwt-picked' );
+	await picked.waitFor( { state: 'visible', timeout: 5000 } ).catch( () => {} );
+	const preview = await picked.locator( 'img' ).evaluate( async ( i ) => { await i.decode().catch( () => {} ); return i.naturalWidth; } );
+	say( preview === 540 && /receipt\.png/.test( await picked.innerText() ), 'the buyer sees the picture that was picked' );
+	const area = await box.locator( '.ahwt-drop' ).boundingBox();
+	const field = await file.boundingBox();
+	say( Math.abs( area.width - field.width ) < 6 && Math.abs( area.height - field.height ) < 6, 'the whole box opens the file window' );
+	await shot( box, 'picked' );
+
+	const early = await ( await browser.newContext( { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, storageState: await buyer.context().storageState() } ) ).newPage();
+	await early.goto( buyer.url() );
+	await early.waitForTimeout( 800 );
+	await shot( early.locator( '#ahwt' ), 'phone-empty' );
+	await early.locator( '#ahwt-file' ).setInputFiles( '/tmp/receipt.png' );
+	await early.waitForTimeout( 800 );
+	await shot( early.locator( '#ahwt' ), 'phone-picked' );
 	await Promise.all( [ buyer.waitForURL( /ahwt=sent/ ), buyer.locator( '.ahwt-form button[type=submit]' ).click() ] );
 	say( await buyer.locator( '.ahwt-notice.is-ok' ).count() === 1, 'the buyer is told the picture arrived' );
 	await buyer.waitForTimeout( 1000 );

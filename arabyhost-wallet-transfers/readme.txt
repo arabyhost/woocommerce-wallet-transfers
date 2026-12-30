@@ -4,7 +4,7 @@ Tags: woocommerce, payment gateway, egypt, mobile wallet, bank transfer
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,11 +80,16 @@ In the e-mail they got after ordering, or on the order in My Account.
 
 == Screenshots ==
 
-1. The order page: the amount, your numbers and the upload form.
-2. The receipt on the order, with the approve button.
-3. The settings.
+1. On the buyer's phone: the exact amount, your numbers with a copy button, and the picture of the transfer.
+2. At checkout: one choice for Vodafone Cash, InstaPay and the other wallets.
+3. On the order: the picture of the transfer, with the button that approves it.
+4. The settings: fill in the numbers you use, the others stay hidden.
+5. The same order page in Arabic, from right to left.
 
 == Changelog ==
+
+= 1.2.0 =
+* A clearer transfer box for the buyer: a mark beside each way to pay, bigger buttons on phones, and one box for the picture that shows what was picked before it is sent. A picture can also be dropped on it.
 
 = 1.1.0 =
 * Receipts are encrypted before they are written to the disk, so they are private on every web server without a rule of your own. Pictures taken by version 1.0 still open.
