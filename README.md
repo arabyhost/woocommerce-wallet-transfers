@@ -21,8 +21,8 @@ If a picture is not clear, press **Ask for another picture**: the buyer gets a n
 
 ## Install
 
-1. Download `arabyhost-wallet-transfers.zip` from the [latest release](https://github.com/arabyhost/woocommerce-wallet-transfers/releases/latest).
-2. In WordPress: **Plugins > Add New Plugin > Upload Plugin**, then activate it.
+1. In WordPress open **Plugins > Add New Plugin** and search for `ArabyHost Wallet Transfers`, then install and activate it. It is on [WordPress.org](https://wordpress.org/plugins/arabyhost-wallet-transfers/).
+2. Or download `arabyhost-wallet-transfers.zip` from the [latest release](https://github.com/arabyhost/woocommerce-wallet-transfers/releases/latest) and use **Upload Plugin**. This copy has the Arabic texts inside.
 3. Open **WooCommerce > Settings > Payments > Wallet and InstaPay transfers**, turn it on and fill in at least one number.
 
 Needs WordPress 6.4, WooCommerce 8.2 and PHP 7.4 or newer, and a store that sells in Egyptian pounds. Works with the classic checkout, the block checkout and high-performance order storage. Arabic is included.
